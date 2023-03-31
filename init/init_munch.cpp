@@ -26,6 +26,7 @@ struct variant_info {
     std::string brand;
     std::string device;
     std::string marketname;
+    std::string mod_device;
     std::string model;
     std::string build_fingerprint;
     bool nfc;
@@ -36,6 +37,7 @@ static const variant_info munch_in_info = {
     .brand = "POCO",
     .device = "munch",
     .marketname = "POCO F4",
+    .mod_device = "munch_in_global",
     .model = "22021211RI",
     .build_fingerprint = "POCO/munch_in/munch:13/RKQ1.211001.001/V816.0.12.0.ULMMIXM:user/release-keys",
     .nfc = true,
@@ -46,6 +48,7 @@ static const variant_info munch_global_info = {
     .brand = "POCO",
     .device = "munch",
     .marketname = "POCO F4",
+    .mod_device = "munch_global",
     .model = "22021211RG",
     .build_fingerprint = "POCO/munch_global/munch:13/RKQ1.211001.001/V816.0.12.0.ULMMIXM:user/release-keys",
     .nfc = true,
@@ -56,6 +59,7 @@ static const variant_info munch_info = {
     .brand = "Redmi",
     .device = "munch",
     .marketname = "Redmi K40S",
+    .mod_device = "munch_global",
     .model = "22021211RC",
     .build_fingerprint = "Redmi/munch/munch:13/RKQ1.211001.001/V816.0.12.0.ULMMIXM:user/release-keys",
     .nfc = true,
@@ -142,6 +146,7 @@ static void set_variant_props(const variant_info& variant) {
     set_ro_build_prop("brand", variant.brand, true);
     set_ro_build_prop("device", variant.device, true);
     set_ro_build_prop("marketname", marketname, true);
+    set_ro_build_prop("mod_device", variant.mod_device, true);
     set_ro_build_prop("model", variant.model, true);
 
     property_override("vendor.usb.product_string", marketname, true);

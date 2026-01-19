@@ -1,6 +1,3 @@
-type devicesettings_app, domain, coredomain;
-typeattribute devicesettings_app mlstrustedsubject;
-
 app_domain(devicesettings_app)
 
 # Access standard system services
@@ -21,6 +18,9 @@ binder_call(devicesettings_app, gpuservice)
 
 # Allow XiaomiParts to write to sysfs_thermal
 allow devicesettings_app sysfs_thermal:file w_file_perms;
+
+# Allow XiaomiParts to read/write the DC Dimming node
+allow devicesettings_app sysfs_dc_hbm:file rw_file_perms;
 
 # Allow XiaomiParts to use touchfeature HAL
 hal_client_domain(devicesettings_app, hal_touchfeature_xiaomi)

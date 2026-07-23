@@ -11,7 +11,6 @@
 
 struct variant_info {
     std::string hwc_value;
-    std::string sku_value;
 
     std::string brand;
     std::string device;
@@ -21,5 +20,3 @@ struct variant_info {
 
     bool nfc;
 };
-
-extern const std::vector<variant_info> variants;

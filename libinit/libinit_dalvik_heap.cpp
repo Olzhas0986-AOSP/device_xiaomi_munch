@@ -8,10 +8,7 @@
 
 #include "include/libinit_utils.h"
 
-#include <sys/sysinfo.h>
 #include <string>
-
-#define GB(b) (b * 1024ull * 1024 * 1024)
 
 static const std::string kHeapStartSizeProp = "dalvik.vm.heapstartsize";
 static const std::string kHeapGrowthLimitProp = "dalvik.vm.heapgrowthlimit";
@@ -38,37 +35,8 @@ static const dalvik_heap_info dalvik_heap_info_6144 = {
         .heaptargetutilization = "0.5",
 };
 
-static const dalvik_heap_info dalvik_heap_info_4096 = {
-        .heapstartsize = "8m",
-        .heapgrowthlimit = "256m",
-        .heapsize = "512m",
-        .heapminfree = "8m",
-        .heapmaxfree = "16m",
-        .heaptargetutilization = "0.6",
-};
-
-static const dalvik_heap_info dalvik_heap_info_2048 = {
-        .heapstartsize = "8m",
-        .heapgrowthlimit = "192m",
-        .heapsize = "512m",
-        .heapminfree = "512k",
-        .heapmaxfree = "8m",
-        .heaptargetutilization = "0.75",
-};
-
 void set_dalvik_heap() {
-    struct sysinfo sys;
-    const dalvik_heap_info* dhi;
-
-    sysinfo(&sys);
-
-    if (sys.totalram > GB(5)) {
-        dhi = &dalvik_heap_info_6144;
-    } else if (sys.totalram > GB(3)) {
-        dhi = &dalvik_heap_info_4096;
-    } else {
-        dhi = &dalvik_heap_info_2048;
-    }
+    const dalvik_heap_info* dhi = &dalvik_heap_info_6144;
 
     property_override(kHeapStartSizeProp, dhi->heapstartsize);
     property_override(kHeapGrowthLimitProp, dhi->heapgrowthlimit);

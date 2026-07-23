@@ -10,11 +10,10 @@
 #include "include/libinit_dalvik_heap.h"
 #include "include/libinit_variant.h"
 
-#include <libvariant.h>
+#include "include/libvariant.h"
 
 static const variant_info munch_in_info = {
     .hwc_value = "INDIA",
-    .sku_value = "",
 
     .brand = "POCO",
     .device = "munch",
@@ -27,7 +26,6 @@ static const variant_info munch_in_info = {
 
 static const variant_info munch_global_info = {
     .hwc_value = "GLOBAL",
-    .sku_value = "",
 
     .brand = "POCO",
     .device = "munch",
@@ -40,7 +38,6 @@ static const variant_info munch_global_info = {
 
 static const variant_info munch_info = {
     .hwc_value = "",
-    .sku_value = "",
 
     .brand = "Redmi",
     .device = "munch",

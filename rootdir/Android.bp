@@ -1,5 +1,6 @@
 //
 // Copyright (C) 2021 The LineageOS Project
+// Copyright (C) 2026 olzhas0986
 //
 // SPDX-License-Identifier: Apache-2.0
 //
@@ -48,34 +49,9 @@ sh_binary {
 }
 
 // fstab
-soong_config_module_type {
-    name: "xiaomi_kona_rootdir_prebuilt_etc",
-    module_type: "prebuilt_etc",
-    config_namespace: "XIAOMI_KONA",
-    variables: ["PARTITION_SCHEME"],
-    properties: ["src"],
-}
-
-soong_config_string_variable {
-    name: "PARTITION_SCHEME",
-    values: ["a", "vab"],
-}
-
-xiaomi_kona_rootdir_prebuilt_etc {
+prebuilt_etc {
     name: "fstab.qcom",
-    soong_config_variables: {
-        PARTITION_SCHEME: {
-            a: {
-                src: "etc/fstab.qcom",
-            },
-            vab: {
-                src: "etc/fstab_AB.qcom",
-            },
-            conditions_default: {
-                src: "etc/fstab.qcom",
-            },
-        },
-    },
+    src: "etc/fstab.qcom",
     vendor: true,
     ramdisk_available: true,
     vendor_ramdisk_available: true,
@@ -111,8 +87,8 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "init.xiaomi.rc",
-    src: "etc/init.xiaomi.rc",
+    name: "init.munch.rc",
+    src: "etc/init.munch.rc",
     sub_dir: "init/hw",
     vendor: true,
 }

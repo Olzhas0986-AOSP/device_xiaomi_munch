@@ -5,53 +5,67 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+// Vendor init library
+cc_library_static {
+    name: "init_xiaomi_munch",
+    srcs: [
+        "init_xiaomi_munch.cpp",
+        "libinit_dalvik_heap.cpp",
+        "libinit_variant.cpp",
+        "libinit_utils.cpp",
+    ],
+    whole_static_libs: ["libbase"],
+    include_dirs: ["system/core/init"],
+    recovery_available: true,
+}
+
 // Init scripts
 sh_binary {
     name: "init.class_main.sh",
-    src: "bin/init.class_main.sh",
+    src: "init.class_main.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "init.mdm.sh",
-    src: "bin/init.mdm.sh",
+    src: "init.mdm.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "init.mi.btmac.sh",
-    src: "bin/init.mi.btmac.sh",
+    src: "init.mi.btmac.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qcom.early_boot.sh",
-    src: "bin/init.qcom.early_boot.sh",
+    src: "init.qcom.early_boot.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qcom.post_boot.sh",
-    src: "bin/init.qcom.post_boot.sh",
+    src: "init.qcom.post_boot.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qcom.sh",
-    src: "bin/init.qcom.sh",
+    src: "init.qcom.sh",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qti.dcvs.sh",
-    src: "bin/init.qti.dcvs.sh",
+    src: "init.qti.dcvs.sh",
     vendor: true,
 }
 
 // fstab
 prebuilt_etc {
     name: "fstab.qcom",
-    src: "etc/fstab.qcom",
+    src: "fstab.qcom",
     vendor: true,
     ramdisk_available: true,
     vendor_ramdisk_available: true,
@@ -60,35 +74,35 @@ prebuilt_etc {
 // Init configuration files
 prebuilt_etc {
     name: "init.qcom.power.rc",
-    src: "etc/init.qcom.power.rc",
+    src: "init.qcom.power.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
 
 prebuilt_etc {
     name: "init.qcom.rc",
-    src: "etc/init.qcom.rc",
+    src: "init.qcom.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
 
 prebuilt_etc {
     name: "init.recovery.qcom.rc",
-    src: "etc/init.recovery.qcom.rc",
+    src: "init.recovery.qcom.rc",
     sub_dir: "init",
     recovery: true,
 }
 
 prebuilt_etc {
     name: "init.target.rc",
-    src: "etc/init.target.rc",
+    src: "init.target.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
 
 prebuilt_etc {
     name: "init.munch.rc",
-    src: "etc/init.munch.rc",
+    src: "init.munch.rc",
     sub_dir: "init/hw",
     vendor: true,
 }
@@ -96,6 +110,6 @@ prebuilt_etc {
 prebuilt_etc {
     name: "ueventd.qcom.rc",
     filename: "ueventd.rc",
-    src: "etc/ueventd.qcom.rc",
+    src: "ueventd.qcom.rc",
     vendor: true,
 }

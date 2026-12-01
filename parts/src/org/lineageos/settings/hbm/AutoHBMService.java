@@ -72,12 +72,12 @@ public class AutoHBMService extends Service {
                     Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
 
             FileUtils.writeLine(HBM_NODE, "1");
-            FileUtils.writeLine(BACKLIGHT_NODE, "2047");
+            FileUtils.writeLine(BACKLIGHT_NODE, String.valueOf(HBMModeSwitch.getMaxBacklight()));
             Settings.System.putInt(getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, 255);
         } else {
             FileUtils.writeLine(HBM_NODE, "0");
             if (mStoredBrightness != -1) {
-                FileUtils.writeLine(BACKLIGHT_NODE, String.valueOf(mStoredBrightness));
+                FileUtils.writeLine(BACKLIGHT_NODE, HBMModeSwitch.toBacklight(mStoredBrightness));
                 Settings.System.putInt(getContentResolver(),
                         Settings.System.SCREEN_BRIGHTNESS, mStoredBrightness);
                 mStoredBrightness = -1;

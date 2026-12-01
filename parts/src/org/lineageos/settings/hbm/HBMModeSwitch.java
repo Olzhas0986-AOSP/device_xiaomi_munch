@@ -23,6 +23,9 @@ public class HBMModeSwitch implements OnPreferenceChangeListener {
     private static final String DC_DIMMING_KEY = "dc_dimming";
     private static final String HBM_NODE = "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm";
     private static final String BACKLIGHT_NODE = "/sys/class/backlight/panel0-backlight/brightness";
+    private static final String MAX_BACKLIGHT_NODE =
+            "/sys/class/backlight/panel0-backlight/max_brightness";
+    private static final int DEFAULT_MAX_BACKLIGHT = 4095;
     private final Context mContext;
 
     private static boolean sScreenOffReceiverRegistered = false;
@@ -67,6 +70,20 @@ public class HBMModeSwitch implements OnPreferenceChangeListener {
 
     public static String getBACKLIGHT() {
         return FileUtils.isFileWritable(BACKLIGHT_NODE) ? BACKLIGHT_NODE : null;
+    }
+
+    public static int getMaxBacklight() {
+        try {
+            return Integer.parseInt(FileUtils.getFileValue(MAX_BACKLIGHT_NODE,
+                    String.valueOf(DEFAULT_MAX_BACKLIGHT)).trim());
+        } catch (NumberFormatException e) {
+            return DEFAULT_MAX_BACKLIGHT;
+        }
+    }
+
+    /** Scales a 0-255 SCREEN_BRIGHTNESS value to the panel backlight range. */
+    public static String toBacklight(int brightness) {
+        return String.valueOf(Math.round(brightness * getMaxBacklight() / 255f));
     }
 
     @Override
@@ -119,7 +136,7 @@ public class HBMModeSwitch implements OnPreferenceChangeListener {
             );
 
             if (hbmNode != null) FileUtils.writeLine(hbmNode, "1");
-            if (backlightNode != null) FileUtils.writeLine(backlightNode, "2047");
+            if (backlightNode != null) FileUtils.writeLine(backlightNode, String.valueOf(getMaxBacklight()));
             
             Settings.System.putInt(
                     context.getContentResolver(),
@@ -130,7 +147,7 @@ public class HBMModeSwitch implements OnPreferenceChangeListener {
             if (hbmNode != null) FileUtils.writeLine(hbmNode, "0");
 
             int lastBrightness = prefs.getInt("last_brightness", 128);
-            if (backlightNode != null) FileUtils.writeLine(backlightNode, String.valueOf(lastBrightness));
+            if (backlightNode != null) FileUtils.writeLine(backlightNode, toBacklight(lastBrightness));
             
             Settings.System.putInt(
                     context.getContentResolver(),

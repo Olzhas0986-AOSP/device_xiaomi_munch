@@ -16,8 +16,7 @@
      limitations under the License.
 -->
 <PreferenceScreen
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings">
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
     <com.android.settingslib.widget.MainSwitchPreference
         android:key="touch_game_mode"
@@ -31,8 +30,7 @@
         android:summary="@string/touch_response_summary"
         android:dependency="touch_game_mode"
         android:defaultValue="0"
-        android:max="3"
-        settings:min="0" />
+        android:max="3" />
 
     <org.lineageos.settings.hbm.CustomSeekBarPreference
         android:key="touch_sensitivity"
@@ -41,8 +39,7 @@
         android:summary="@string/touch_sensitivity_summary"
         android:dependency="touch_game_mode"
         android:defaultValue="0"
-        android:max="3"
-        settings:min="0" />
+        android:max="3" />
 
     <org.lineageos.settings.hbm.CustomSeekBarPreference
         android:key="touch_resistant"
@@ -51,7 +48,6 @@
         android:summary="@string/touch_resistant_summary"
         android:dependency="touch_game_mode"
         android:defaultValue="0"
-        android:max="3"
-        settings:min="0" />
+        android:max="3" />
 
 </PreferenceScreen>

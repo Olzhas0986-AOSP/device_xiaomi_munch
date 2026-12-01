@@ -98,7 +98,7 @@ public final class ThermalUtils {
 
         if (value != null) {
              String[] modes = value.split(":");
-             if (modes.length < 5) value = null;
+             if (modes.length < 6) value = null;
          }
 
         if (value == null || value.isEmpty()) {
@@ -191,7 +191,7 @@ public final class ThermalUtils {
         }
         FileUtils.writeLine(THERMAL_SCONFIG, state);
 
-        if (state == THERMAL_STATE_BENCHMARK || state == THERMAL_STATE_GAMING) {
+        if (THERMAL_STATE_BENCHMARK.equals(state) || THERMAL_STATE_GAMING.equals(state)) {
             updateTouchModes(packageName);
         } else if (mTouchModeChanged) {
             resetTouchModes();
@@ -202,7 +202,7 @@ public final class ThermalUtils {
         String values = mSharedPrefs.getString(packageName, null);
         resetTouchModes();
 
-        if (values == null || values.isEmpty()) {
+        if (mTouchFeature == null || values == null || values.isEmpty()) {
             return;
         }
 
@@ -228,7 +228,7 @@ public final class ThermalUtils {
     }
 
     protected void resetTouchModes() {
-        if (!mTouchModeChanged) {
+        if (!mTouchModeChanged || mTouchFeature == null) {
             return;
         }
 
@@ -247,7 +247,7 @@ public final class ThermalUtils {
     }
 
     protected void updateTouchRotation() {
-        if (!mTouchModeChanged) {
+        if (!mTouchModeChanged || mTouchFeature == null) {
             return;
         }
 

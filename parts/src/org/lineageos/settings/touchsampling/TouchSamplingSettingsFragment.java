@@ -45,7 +45,9 @@ public class TouchSamplingSettingsFragment extends SettingsBasePreferenceFragmen
         mHTSRPreference = (SwitchPreferenceCompat) findPreference(HTSR_ENABLE_KEY);
         mHTSRPreference.setEnabled(true);
         mHTSRPreference.setOnPreferenceChangeListener(this);
-        enableHTSR(0);
+        mHTSRPreference.setChecked(getActivity()
+                .getSharedPreferences(SHAREDHTSR, Context.MODE_PRIVATE)
+                .getInt(SHAREDHTSR, 0) == 1);
     }
 
     @Override

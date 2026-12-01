@@ -95,9 +95,11 @@ public class ClearSpeakerFragment extends SettingsBasePreferenceFragment impleme
     }
 
     public void stopPlaying() {
-        if (mMediaPlayer != null && mMediaPlayer.isPlaying()) {
+        if (mMediaPlayer != null) {
             try {
-                mMediaPlayer.stop();
+                if (mMediaPlayer.isPlaying()) {
+                    mMediaPlayer.stop();
+                }
             } catch (IllegalStateException e) {
                 Log.e(TAG, "Failed to stop media player!", e);
             } finally {
@@ -106,6 +108,7 @@ public class ClearSpeakerFragment extends SettingsBasePreferenceFragment impleme
                 mMediaPlayer = null;
             }
         }
+        mHandler.removeCallbacksAndMessages(null);
         mClearSpeakerPref.setEnabled(true);
         mClearSpeakerPref.setChecked(false);
     }

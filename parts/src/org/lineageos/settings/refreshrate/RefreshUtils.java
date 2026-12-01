@@ -216,6 +216,11 @@ public final class RefreshUtils {
         float minRate = defaultMinRate;
         isAppInList = false;
 
+        if (orientationListener != null) {
+            orientationListener.disable();
+            orientationListener = null;
+        }
+
         if (value != null) {
             modes = value.split(":");
 
@@ -231,7 +236,6 @@ public final class RefreshUtils {
                 return;
             }
         }
-	    Settings.System.putFloat(mContext.getContentResolver(), KEY_MIN_REFRESH_RATE, minRate);
-        Settings.System.putFloat(mContext.getContentResolver(), KEY_PEAK_REFRESH_RATE, maxRate);
+        setRefreshRate(minRate, maxRate);
     }
 }

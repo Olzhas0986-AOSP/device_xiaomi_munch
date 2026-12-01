@@ -1,7 +1,16 @@
+/*
+ * Copyright (C) 2026 olzhas0986
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.lineageos.settings.hbm;
 
 import android.provider.Settings;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
@@ -16,8 +25,40 @@ public class HBMModeSwitch implements OnPreferenceChangeListener {
     private static final String BACKLIGHT_NODE = "/sys/class/backlight/panel0-backlight/brightness";
     private final Context mContext;
 
+    private static boolean sScreenOffReceiverRegistered = false;
+
+    private static final BroadcastReceiver sScreenOffReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+            boolean turnOffOnScreenOff = prefs.getBoolean(
+                    HBMFragment.HBM_TURN_OFF_ON_SCREEN_OFF_KEY, false);
+            if (turnOffOnScreenOff && prefs.getBoolean(HBMFragment.HBM_SWITCH_KEY, false)) {
+                disableHBM(context, prefs);
+            }
+        }
+    };
+
     public HBMModeSwitch(Context context) {
         mContext = context;
+    }
+
+    public static synchronized void registerScreenOffReceiver(Context context) {
+        if (sScreenOffReceiverRegistered) {
+            return;
+        }
+        context.getApplicationContext().registerReceiver(sScreenOffReceiver,
+                new IntentFilter(Intent.ACTION_SCREEN_OFF));
+        sScreenOffReceiverRegistered = true;
+    }
+
+    public static void disableHBM(Context context, SharedPreferences prefs) {
+        executeHBMAction(context, prefs, false);
+        prefs.edit()
+                .putBoolean(HBMFragment.HBM_SWITCH_KEY, false)
+                .remove("last_brightness")
+                .remove("last_brightness_mode")
+                .apply();
     }
 
     public static String getHBM() {
@@ -53,6 +94,8 @@ public class HBMModeSwitch implements OnPreferenceChangeListener {
         String backlightNode = getBACKLIGHT();
 
         if (enabled) {
+            registerScreenOffReceiver(context);
+
             int currentBrightness = Settings.System.getInt(
                     context.getContentResolver(),
                     Settings.System.SCREEN_BRIGHTNESS,

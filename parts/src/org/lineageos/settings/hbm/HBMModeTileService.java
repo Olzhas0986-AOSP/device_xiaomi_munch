@@ -1,9 +1,12 @@
+/*
+ * Copyright (C) 2026 olzhas0986
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.lineageos.settings.hbm;
 
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
@@ -23,28 +26,6 @@ public class HBMModeTileService extends TileService {
                 }
             };
 
-    private final BroadcastReceiver mScreenOffReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
-                SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-                boolean turnOffOnScreenOff = prefs.getBoolean(
-                        HBMFragment.HBM_TURN_OFF_ON_SCREEN_OFF_KEY, false);
-                boolean hbmEnabled = prefs.getBoolean(HBM_KEY, false);
-
-                if (turnOffOnScreenOff && hbmEnabled) {
-                    HBMModeSwitch.executeHBMAction(context, prefs, false);
-
-                    prefs.edit()
-                            .putBoolean(HBM_KEY, false)
-                            .remove("last_brightness")
-                            .remove("last_brightness_mode")
-                            .apply();
-                }
-            }
-        }
-    };
-
     private void updateUI(boolean enabled) {
         final Tile tile = getQsTile();
         if (tile != null) {
@@ -56,7 +37,6 @@ public class HBMModeTileService extends TileService {
     @Override
     public void onCreate() {
         super.onCreate();
-        registerReceiver(mScreenOffReceiver, new IntentFilter(Intent.ACTION_SCREEN_OFF));
         PreferenceManager.getDefaultSharedPreferences(this)
                 .registerOnSharedPreferenceChangeListener(mPrefsListener);
     }
@@ -64,7 +44,6 @@ public class HBMModeTileService extends TileService {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        unregisterReceiver(mScreenOffReceiver);
         PreferenceManager.getDefaultSharedPreferences(this)
                 .unregisterOnSharedPreferenceChangeListener(mPrefsListener);
     }

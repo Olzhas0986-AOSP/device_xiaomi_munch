@@ -27,6 +27,8 @@ import android.os.SystemProperties;
 import androidx.preference.PreferenceManager;
 
 import org.lineageos.settings.dirac.DiracUtils;
+import org.lineageos.settings.hbm.HBMFragment;
+import org.lineageos.settings.hbm.HBMModeSwitch;
 import org.lineageos.settings.thermal.ThermalUtils;
 import org.lineageos.settings.refreshrate.RefreshUtils;
 import org.lineageos.settings.utils.FileUtils;
@@ -56,6 +58,12 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         
         // Touch Sampling
         TouchSamplingUtils.restoreSamplingValue(context);  
+
+        // HBM
+        if (sharedPrefs.getBoolean(HBMFragment.HBM_SWITCH_KEY, false)) {
+            HBMModeSwitch.disableHBM(context, sharedPrefs);
+        }
+        HBMModeSwitch.registerScreenOffReceiver(context);
 
         // DC Dimming
         FileUtils.enableService(context);

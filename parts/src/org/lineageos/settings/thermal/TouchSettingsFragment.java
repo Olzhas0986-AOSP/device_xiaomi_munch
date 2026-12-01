@@ -1,5 +1,6 @@
 /**
  * Copyright (C) 2020 The LineageOS Project
+ * Copyright (C) 2026 olzhas0986
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,8 +18,7 @@ package org.lineageos.settings.thermal;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
-
-import android.view.MenuItem;
+import android.text.TextUtils;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceManager;
@@ -27,123 +27,93 @@ import com.android.settingslib.widget.MainSwitchPreference;
 import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
 import org.lineageos.settings.R;
-import org.lineageos.settings.widget.SeekBarPreference;
+import org.lineageos.settings.hbm.CustomSeekBarPreference;
 
 public class TouchSettingsFragment extends SettingsBasePreferenceFragment
-        implements SharedPreferences.OnSharedPreferenceChangeListener,
-        Preference.OnPreferenceChangeListener {
+        implements Preference.OnPreferenceChangeListener {
+
+    public static final String EXTRA_PACKAGE_NAME = "packageName";
+
+    private static final String DEFAULT_VALUES = "0,0,0,0";
 
     private SharedPreferences mSharedPrefs;
-    private SeekBarPreference mTouchSensitivity;
-    private SeekBarPreference mTouchResponse;
-    private SeekBarPreference mTouchResistant;
-    private MainSwitchPreference mGameMode;
+    private String mPackageName;
 
-    private String packageName = "";
+    private MainSwitchPreference mGameMode;
+    private CustomSeekBarPreference mTouchResponse;
+    private CustomSeekBarPreference mTouchSensitivity;
+    private CustomSeekBarPreference mTouchResistant;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.touch_settings, rootKey);
-        mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(getContext());
+        mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(requireContext());
 
-        Bundle bundle = getArguments();
-        String appName = "";
-        if (bundle != null) {
-            appName = bundle.getString("appName", "");
-            packageName = bundle.getString("packageName", "");
+        mPackageName = requireActivity().getIntent().getStringExtra(EXTRA_PACKAGE_NAME);
+        if (TextUtils.isEmpty(mPackageName)) {
+            requireActivity().finish();
+            return;
         }
 
-        getActivity().setTitle(getResources().getString(R.string.touch_control_title));
+        mGameMode = findPreference(Constants.PREF_TOUCH_GAME_MODE);
+        mTouchResponse = findPreference(Constants.PREF_TOUCH_RESPONSE);
+        mTouchSensitivity = findPreference(Constants.PREF_TOUCH_SENSITIVITY);
+        mTouchResistant = findPreference(Constants.PREF_TOUCH_RESISTANT);
 
-        mGameMode = (MainSwitchPreference) findPreference(Constants.PREF_TOUCH_GAME_MODE);
-        if (mGameMode != null) {
-            mGameMode.setOnPreferenceChangeListener(this);
+        mGameMode.setOnPreferenceChangeListener(this);
+        for (CustomSeekBarPreference slider : getSliders()) {
+            slider.setOnPreferenceChangeListener(this);
         }
 
-        mTouchResistant = (SeekBarPreference) findPreference(Constants.PREF_TOUCH_RESISTANT);
-        mTouchResponse = (SeekBarPreference) findPreference(Constants.PREF_TOUCH_RESPONSE);
-        mTouchSensitivity = (SeekBarPreference) findPreference(Constants.PREF_TOUCH_SENSITIVITY);
         updateDefaults();
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        mSharedPrefs.registerOnSharedPreferenceChangeListener(this);
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        mSharedPrefs.unregisterOnSharedPreferenceChangeListener(this);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            getActivity().onBackPressed();
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void onSharedPreferenceChanged(SharedPreferences sharedPrefs, String key) {
-        if (Constants.PREF_TOUCH_GAME_MODE.equals(key)) {
-            updateTouchModes(sharedPrefs.getBoolean(key, false) ? 1 : 0,
-                    Constants.TOUCH_GAME_MODE);
-        } else if (Constants.PREF_TOUCH_RESPONSE.equals(key)) {
-            updateTouchModes(sharedPrefs.getInt(key, 0), Constants.TOUCH_RESPONSE);
-        } else if (Constants.PREF_TOUCH_SENSITIVITY.equals(key)) {
-            updateTouchModes(sharedPrefs.getInt(key, 0), Constants.TOUCH_SENSITIVITY);
-        } else if (Constants.PREF_TOUCH_RESISTANT.equals(key)) {
-            updateTouchModes(sharedPrefs.getInt(key, 0), Constants.TOUCH_RESISTANT);
-        }
-    }
-
-    @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (Constants.PREF_TOUCH_GAME_MODE.equals(preference.getKey())) {
-            boolean isChecked = (Boolean) newValue;
-            mTouchSensitivity.setEnabled(isChecked);
-            mTouchResponse.setEnabled(isChecked);
-            mTouchResistant.setEnabled(isChecked);
+        final String key = preference.getKey();
+        if (Constants.PREF_TOUCH_GAME_MODE.equals(key)) {
+            updateTouchMode(Constants.TOUCH_GAME_MODE, (Boolean) newValue ? 1 : 0);
+        } else if (Constants.PREF_TOUCH_RESPONSE.equals(key)) {
+            updateTouchMode(Constants.TOUCH_RESPONSE, (Integer) newValue);
+        } else if (Constants.PREF_TOUCH_SENSITIVITY.equals(key)) {
+            updateTouchMode(Constants.TOUCH_SENSITIVITY, (Integer) newValue);
+        } else if (Constants.PREF_TOUCH_RESISTANT.equals(key)) {
+            updateTouchMode(Constants.TOUCH_RESISTANT, (Integer) newValue);
         }
         return true;
     }
 
+    private CustomSeekBarPreference[] getSliders() {
+        return new CustomSeekBarPreference[] { mTouchResponse, mTouchSensitivity, mTouchResistant };
+    }
+
     private void updateDefaults() {
-        String[] values = getTouchValues().split(",");
-        boolean modeEnabled = Integer.parseInt(values[Constants.TOUCH_GAME_MODE]) == 1;
-        mGameMode.setChecked(modeEnabled);
-
-        mTouchSensitivity.setEnabled(modeEnabled);
-        mTouchResponse.setEnabled(modeEnabled);
-        mTouchResistant.setEnabled(modeEnabled);
-
-        mTouchResponse.setProgress(Integer.parseInt(values[Constants.TOUCH_RESPONSE]));
-        mTouchSensitivity.setProgress(Integer.parseInt(values[Constants.TOUCH_SENSITIVITY]));
-        mTouchResistant.setProgress(Integer.parseInt(values[Constants.TOUCH_RESISTANT]));
+        final int[] values = getTouchValues();
+        mGameMode.setChecked(values[Constants.TOUCH_GAME_MODE] == 1);
+        mTouchResponse.setValue(values[Constants.TOUCH_RESPONSE]);
+        mTouchSensitivity.setValue(values[Constants.TOUCH_SENSITIVITY]);
+        mTouchResistant.setValue(values[Constants.TOUCH_RESISTANT]);
     }
 
-    private void writeTouchValues(String modes) {
-        mSharedPrefs.edit().putString(packageName, modes).apply();
-    }
-
-    public String getTouchValues() {
-        String values = mSharedPrefs.getString(packageName, null);
-        if (values == null || values.isEmpty()) {
-            values = "0,0,0,0";
+    private int[] getTouchValues() {
+        final String[] stored = mSharedPrefs.getString(mPackageName, DEFAULT_VALUES).split(",");
+        final int[] values = new int[4];
+        for (int i = 0; i < values.length; i++) {
+            try {
+                values[i] = Integer.parseInt(stored[i].trim());
+            } catch (ArrayIndexOutOfBoundsException | NumberFormatException e) {
+                values[i] = 0;
+            }
         }
-        writeTouchValues(values);
         return values;
     }
 
-    public void updateTouchModes(int value, int mode) {
-        String[] values = getTouchValues().split(",");
-        values[mode] = String.valueOf(value);
-        String finalValues = values[Constants.TOUCH_GAME_MODE] + "," + values[Constants.TOUCH_RESPONSE] + ","
-                + values[Constants.TOUCH_SENSITIVITY] + "," + values[Constants.TOUCH_RESISTANT];
-        writeTouchValues(finalValues);
+    private void updateTouchMode(int mode, int value) {
+        final int[] values = getTouchValues();
+        values[mode] = value;
+        mSharedPrefs.edit().putString(mPackageName, values[Constants.TOUCH_GAME_MODE] + ","
+                + values[Constants.TOUCH_RESPONSE] + ","
+                + values[Constants.TOUCH_SENSITIVITY] + ","
+                + values[Constants.TOUCH_RESISTANT]).apply();
     }
 }

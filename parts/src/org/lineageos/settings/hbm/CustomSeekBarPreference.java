@@ -18,7 +18,6 @@ package org.lineageos.settings.hbm;
 
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.preference.*;
 import android.util.AttributeSet;
@@ -37,6 +36,7 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
     protected final String TAG = getClass().getName();
     private static final String SETTINGS_NS = "http://schemas.android.com/apk/res/com.android.settings";
     protected static final String ANDROIDNS = "http://schemas.android.com/apk/res/android";
+    private static final float DISABLED_ALPHA = 0.38f;
 
     protected int mInterval = 1;
     protected boolean mShowSign = false;
@@ -221,20 +221,19 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
         if (mMinusImageView != null) {
             if (mValue == mMinValue || mTrackingTouch) {
                 mMinusImageView.setClickable(false);
-                mMinusImageView.setColorFilter(getContext().getColor(R.color.disabled_text_color),
-                    PorterDuff.Mode.MULTIPLY);
+                mMinusImageView.setAlpha(DISABLED_ALPHA);
             } else {
                 mMinusImageView.setClickable(true);
-                mMinusImageView.clearColorFilter();
+                mMinusImageView.setAlpha(1f);
             }
         }
         if (mPlusImageView != null) {
             if (mValue == mMaxValue || mTrackingTouch) {
                 mPlusImageView.setClickable(false);
-                mPlusImageView.setColorFilter(getContext().getColor(R.color.disabled_text_color), PorterDuff.Mode.MULTIPLY);
+                mPlusImageView.setAlpha(DISABLED_ALPHA);
             } else {
                 mPlusImageView.setClickable(true);
-                mPlusImageView.clearColorFilter();
+                mPlusImageView.setAlpha(1f);
             }
         }
     }

@@ -1,3 +1,9 @@
+/*
+ * Copyright (C) 2026 olzhas0986
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package org.lineageos.settings.dirac;
 
 import android.content.Context;
@@ -10,11 +16,27 @@ public class DiracTileService extends TileService {
 
     private DiracUtils mDiracUtils;
 
+    private boolean ensureDiracUtils() {
+        if (mDiracUtils == null) {
+            try {
+                mDiracUtils = DiracUtils.getInstance(getApplicationContext());
+            } catch (RuntimeException e) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     @Override
     public void onStartListening() {
-        mDiracUtils = DiracUtils.getInstance(getApplicationContext());
-
         Tile tile = getQsTile();
+        if (!ensureDiracUtils()) {
+            tile.setState(Tile.STATE_UNAVAILABLE);
+            tile.updateTile();
+            super.onStartListening();
+            return;
+        }
+
         if (mDiracUtils.isDiracEnabled()) {
             tile.setState(Tile.STATE_ACTIVE);
         } else {
@@ -28,6 +50,11 @@ public class DiracTileService extends TileService {
     @Override
     public void onClick() {
         Tile tile = getQsTile();
+        if (!ensureDiracUtils()) {
+            super.onClick();
+            return;
+        }
+
         if (mDiracUtils.isDiracEnabled()) {
             mDiracUtils.setEnabled(false);
             tile.setState(Tile.STATE_INACTIVE);

@@ -343,7 +343,6 @@ public class ThermalSettingsFragment extends SettingsBasePreferenceFragment
                 @Override
                 public void onClick(View view) {
                     Intent intent = new Intent(getActivity(), TouchSettingsActivity.class);
-                    intent.putExtra(TouchSettingsActivity.EXTRA_APP_NAME, entry.label);
                     intent.putExtra(TouchSettingsFragment.EXTRA_PACKAGE_NAME,
                             entry.info.packageName);
                     startActivity(intent);

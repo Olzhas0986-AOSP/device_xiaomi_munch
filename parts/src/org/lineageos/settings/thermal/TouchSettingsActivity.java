@@ -18,24 +18,16 @@
 package org.lineageos.settings.thermal;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 
-import org.lineageos.settings.R;
-
 public class TouchSettingsActivity extends CollapsingToolbarBaseActivity {
-
-    public static final String EXTRA_APP_NAME = "appName";
 
     private static final String TAG_TOUCH = "touch";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        final String appName = getIntent().getStringExtra(EXTRA_APP_NAME);
-        setTitle(TextUtils.isEmpty(appName) ? getString(R.string.touch_control_title) : appName);
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction().replace(

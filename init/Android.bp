@@ -7,13 +7,8 @@
 
 // Vendor init library
 cc_library_static {
-    name: "init_xiaomi_munch",
-    srcs: [
-        "init_xiaomi_munch.cpp",
-        "libinit_dalvik_heap.cpp",
-        "libinit_variant.cpp",
-        "libinit_utils.cpp",
-    ],
+    name: "init_munch",
+    srcs: ["init_munch.cpp"],
     whole_static_libs: ["libbase"],
     include_dirs: ["system/core/init"],
     recovery_available: true,

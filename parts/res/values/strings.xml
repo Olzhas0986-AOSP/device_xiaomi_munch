@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      Copyright (C) 2020-2022 The LineageOS Project
+     Copyright (C) 2026 olzhas0986
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -139,4 +140,39 @@
     <string name="htsr_title">Touch Responsiveness</string>
     <string name="htsr_enable_title">Increase Touch Responsiveness</string>
     <string name="htsr_enable_summary">Increases touch polling rate to decrease latency</string>
+
+    <!-- Performance overlay -->
+    <string name="perf_overlay_title">Performance overlay</string>
+    <string name="perf_overlay_summary">FPS, CPU, GPU and memory on top of apps</string>
+    <string name="perf_overlay_enable_title">Show performance overlay</string>
+    <string name="perf_overlay_metrics_title">Metrics</string>
+    <string name="perf_overlay_fps_title">Frame rate</string>
+    <string name="perf_overlay_fps_summary">Frames the display shows per second</string>
+    <string name="perf_overlay_graph_title">Frame rate graph</string>
+    <string name="perf_overlay_graph_summary">Chart of the last minute</string>
+    <string name="perf_overlay_cpu_title">CPU</string>
+    <string name="perf_overlay_cpu_summary">Load and frequency of each cluster</string>
+    <string name="perf_overlay_gpu_title">GPU</string>
+    <string name="perf_overlay_gpu_summary">Load and frequency</string>
+    <string name="perf_overlay_temps_title">Temperatures</string>
+    <string name="perf_overlay_temps_summary">Shown next to CPU and GPU</string>
+    <string name="perf_overlay_battery_title">Battery</string>
+    <string name="perf_overlay_battery_summary">Charge level</string>
+    <string name="perf_overlay_ram_title">Memory</string>
+    <string name="perf_overlay_ram_summary">Used and total RAM</string>
+    <string name="perf_overlay_appearance_title">Appearance</string>
+    <string name="perf_overlay_position_x_title">Horizontal position</string>
+    <string name="perf_overlay_position_x_summary">From the left edge to the right edge</string>
+    <string name="perf_overlay_position_y_title">Vertical position</string>
+    <string name="perf_overlay_position_y_summary">From the top edge to the bottom edge</string>
+    <string name="perf_overlay_position_title">Position</string>
+    <string name="perf_overlay_size_title">Size</string>
+    <string name="perf_overlay_size_small">Small</string>
+    <string name="perf_overlay_size_medium">Medium</string>
+    <string name="perf_overlay_size_large">Large</string>
+    <string name="perf_overlay_opacity_title">Opacity</string>
+    <string name="perf_overlay_interval_title">Update interval</string>
+    <string name="perf_overlay_interval_fast">0.5 s</string>
+    <string name="perf_overlay_interval_normal">1 s</string>
+    <string name="perf_overlay_interval_slow">2 s</string>
 </resources>

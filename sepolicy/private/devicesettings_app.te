@@ -27,3 +27,8 @@ allow devicesettings_app sysfs_htsr:file rw_file_perms;
 
 # Allow XiaomiParts to use touchfeature HAL
 hal_client_domain(devicesettings_app, hal_touchfeature_xiaomi)
+
+# Allow XiaomiParts to read the counters shown by the performance overlay
+r_dir_file(devicesettings_app, sysfs_devices_system_cpu)
+r_dir_file(devicesettings_app, sysfs_thermal)
+allow devicesettings_app proc_stat:file r_file_perms;

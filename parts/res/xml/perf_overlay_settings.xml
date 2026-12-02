@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 olzhas0986
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/perf_overlay_title">
+
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:defaultValue="false"
+        android:key="perf_overlay_enable"
+        android:title="@string/perf_overlay_enable_title" />
+
+    <PreferenceCategory android:title="@string/perf_overlay_metrics_title">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="perf_overlay_show_fps"
+            android:title="@string/perf_overlay_fps_title"
+            android:summary="@string/perf_overlay_fps_summary" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="perf_overlay_show_fps"
+            android:key="perf_overlay_show_graph"
+            android:title="@string/perf_overlay_graph_title"
+            android:summary="@string/perf_overlay_graph_summary" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="perf_overlay_show_cpu"
+            android:title="@string/perf_overlay_cpu_title"
+            android:summary="@string/perf_overlay_cpu_summary" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="perf_overlay_show_gpu"
+            android:title="@string/perf_overlay_gpu_title"
+            android:summary="@string/perf_overlay_gpu_summary" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="perf_overlay_show_temps"
+            android:title="@string/perf_overlay_temps_title"
+            android:summary="@string/perf_overlay_temps_summary" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="perf_overlay_show_battery"
+            android:title="@string/perf_overlay_battery_title"
+            android:summary="@string/perf_overlay_battery_summary" />
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="perf_overlay_show_ram"
+            android:title="@string/perf_overlay_ram_title"
+            android:summary="@string/perf_overlay_ram_summary" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/perf_overlay_appearance_title">
+
+        <org.lineageos.settings.hbm.CustomSeekBarPreference
+            android:key="perf_overlay_pos_x"
+            android:defaultValue="50"
+            android:max="100"
+            android:title="@string/perf_overlay_position_x_title"
+            android:summary="@string/perf_overlay_position_x_summary"
+            app:units="%" />
+
+        <org.lineageos.settings.hbm.CustomSeekBarPreference
+            android:key="perf_overlay_pos_y"
+            android:defaultValue="1"
+            android:max="100"
+            android:title="@string/perf_overlay_position_y_title"
+            android:summary="@string/perf_overlay_position_y_summary"
+            app:units="%" />
+
+        <ListPreference
+            android:defaultValue="medium"
+            android:entries="@array/perf_overlay_size_entries"
+            android:entryValues="@array/perf_overlay_size_values"
+            android:key="perf_overlay_size"
+            android:title="@string/perf_overlay_size_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="100"
+            android:entries="@array/perf_overlay_opacity_entries"
+            android:entryValues="@array/perf_overlay_opacity_values"
+            android:key="perf_overlay_opacity"
+            android:title="@string/perf_overlay_opacity_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="1000"
+            android:entries="@array/perf_overlay_interval_entries"
+            android:entryValues="@array/perf_overlay_interval_values"
+            android:key="perf_overlay_interval"
+            android:title="@string/perf_overlay_interval_title"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

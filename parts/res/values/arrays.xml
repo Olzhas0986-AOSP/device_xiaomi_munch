@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
      Copyright (C) 2022-2024 VoidUI
+     Copyright (C) 2026 olzhas0986
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
@@ -115,4 +116,40 @@
         <item>2</item>
         <item>3</item>
     </string-array> 
+
+    <!-- Performance overlay -->
+    <string-array name="perf_overlay_size_entries" translatable="false">
+        <item>@string/perf_overlay_size_small</item>
+        <item>@string/perf_overlay_size_medium</item>
+        <item>@string/perf_overlay_size_large</item>
+    </string-array>
+    <string-array name="perf_overlay_size_values" translatable="false">
+        <item>small</item>
+        <item>medium</item>
+        <item>large</item>
+    </string-array>
+
+    <string-array name="perf_overlay_opacity_entries" translatable="false">
+        <item>100%</item>
+        <item>85%</item>
+        <item>70%</item>
+        <item>50%</item>
+    </string-array>
+    <string-array name="perf_overlay_opacity_values" translatable="false">
+        <item>100</item>
+        <item>85</item>
+        <item>70</item>
+        <item>50</item>
+    </string-array>
+
+    <string-array name="perf_overlay_interval_entries" translatable="false">
+        <item>@string/perf_overlay_interval_fast</item>
+        <item>@string/perf_overlay_interval_normal</item>
+        <item>@string/perf_overlay_interval_slow</item>
+    </string-array>
+    <string-array name="perf_overlay_interval_values" translatable="false">
+        <item>500</item>
+        <item>1000</item>
+        <item>2000</item>
+    </string-array>
 </resources>

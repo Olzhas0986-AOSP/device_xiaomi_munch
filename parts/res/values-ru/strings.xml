@@ -140,4 +140,39 @@
     <string name="htsr_title">Отклик сенсора</string>
     <string name="htsr_enable_title">Увеличение частоты опроса сенсора</string>
     <string name="htsr_enable_summary">Увеличивает частоту опроса сенсора для снижения задержки</string>
+
+    <!-- Performance overlay -->
+    <string name="perf_overlay_title">Оверлей производительности</string>
+    <string name="perf_overlay_summary">FPS, CPU, GPU и память поверх приложений</string>
+    <string name="perf_overlay_enable_title">Показывать оверлей производительности</string>
+    <string name="perf_overlay_metrics_title">Показатели</string>
+    <string name="perf_overlay_fps_title">Частота кадров</string>
+    <string name="perf_overlay_fps_summary">Сколько кадров в секунду выводит дисплей</string>
+    <string name="perf_overlay_graph_title">График частоты кадров</string>
+    <string name="perf_overlay_graph_summary">График за последнюю минуту</string>
+    <string name="perf_overlay_cpu_title">CPU</string>
+    <string name="perf_overlay_cpu_summary">Загрузка и частота каждого кластера</string>
+    <string name="perf_overlay_gpu_title">GPU</string>
+    <string name="perf_overlay_gpu_summary">Загрузка и частота</string>
+    <string name="perf_overlay_temps_title">Температуры</string>
+    <string name="perf_overlay_temps_summary">Рядом с CPU и GPU</string>
+    <string name="perf_overlay_battery_title">Батарея</string>
+    <string name="perf_overlay_battery_summary">Оставшийся заряд</string>
+    <string name="perf_overlay_ram_title">Память</string>
+    <string name="perf_overlay_ram_summary">Занятая и общая оперативная память</string>
+    <string name="perf_overlay_appearance_title">Внешний вид</string>
+    <string name="perf_overlay_position_x_title">Положение по горизонтали</string>
+    <string name="perf_overlay_position_x_summary">От левого края до правого</string>
+    <string name="perf_overlay_position_y_title">Положение по вертикали</string>
+    <string name="perf_overlay_position_y_summary">От верхнего края до нижнего</string>
+    <string name="perf_overlay_position_title">Положение</string>
+    <string name="perf_overlay_size_title">Размер</string>
+    <string name="perf_overlay_size_small">Маленький</string>
+    <string name="perf_overlay_size_medium">Средний</string>
+    <string name="perf_overlay_size_large">Большой</string>
+    <string name="perf_overlay_opacity_title">Прозрачность</string>
+    <string name="perf_overlay_interval_title">Интервал обновления</string>
+    <string name="perf_overlay_interval_fast">0,5 с</string>
+    <string name="perf_overlay_interval_normal">1 с</string>
+    <string name="perf_overlay_interval_slow">2 с</string>
 </resources>

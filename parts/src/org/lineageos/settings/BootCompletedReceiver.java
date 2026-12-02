@@ -29,6 +29,7 @@ import androidx.preference.PreferenceManager;
 import org.lineageos.settings.dirac.DiracUtils;
 import org.lineageos.settings.hbm.HBMFragment;
 import org.lineageos.settings.hbm.HBMModeSwitch;
+import org.lineageos.settings.perfoverlay.PerfOverlayUtils;
 import org.lineageos.settings.thermal.ThermalUtils;
 import org.lineageos.settings.refreshrate.RefreshUtils;
 import org.lineageos.settings.utils.FileUtils;
@@ -64,6 +65,11 @@ public class BootCompletedReceiver extends BroadcastReceiver {
             HBMModeSwitch.disableHBM(context, sharedPrefs);
         }
         HBMModeSwitch.registerScreenOffReceiver(context);
+
+        // Performance overlay
+        if (PerfOverlayUtils.isEnabled(context)) {
+            PerfOverlayUtils.startService(context);
+        }
 
         // DC Dimming
         FileUtils.enableService(context);

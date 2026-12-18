@@ -4,6 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "vendor_init.h"
+
+#include "include/libinit_dalvik_heap.h"
+#include "include/libinit_variant.h"
+
 #include <libvariant.h>
 
 static const variant_info munch_in_info = {
@@ -50,3 +55,9 @@ const std::vector<variant_info> variants = {
     munch_global_info,
     munch_info,
 };
+
+void vendor_load_properties() {
+    search_variant(variants);
+
+    set_dalvik_heap();
+}
